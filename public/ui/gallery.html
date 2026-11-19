@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gatehouse · Components</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/ui/base.css">
+<style>
+.gallery{max-width:1184px;margin:auto;padding:max(16px,env(safe-area-inset-top)) 16px 48px}.gallery>h1{margin:24px 0}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,358px),1fr));gap:40px 32px}.specimen{min-width:0;max-width:358px}.specimen>h2{font-size:31px;margin:0 0 20px}.sign-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px 8px}.sign-cell{display:flex;flex-direction:column;align-items:center;gap:10px}.sign-cell .label{font-size:9px;letter-spacing:.5px;color:var(--mute)}.samples{display:flex;align-items:center;flex-wrap:wrap;gap:16px}.boxes{display:grid;gap:16px;margin-bottom:24px}.specimen .gh-quote{margin:24px 0}.button-samples{display:grid;gap:10px}.button-samples .acts{position:static}.number{font-size:86px;font-weight:700;font-stretch:80%;margin:24px 0}.demo-frame{overflow:hidden;min-height:360px;position:relative}.demo-card{position:relative;min-height:350px;padding:0 0 145px}.demo-card .acts{left:0;right:0}.demo-card .dots{bottom:26px}.motion-road{display:block;width:100%;height:100px;margin:20px 0;background:var(--asphalt);border-radius:12px}.replay-button{height:44px;border-radius:10px;padding:0 16px;font-weight:600}.gallery .top{flex-wrap:wrap}
+</style></head><body><main class="gallery"><header class="top"><span class="brand" id="brand"></span><span class="when">Shared UI · P1-2</span></header><h1>Signs. Facts.<br>Your call.</h1><div class="gallery-grid" id="components"></div></main>
+<script type="module">
+import {icon} from './icons.js';
+import {stopSign,waitSign,goDot,noEntry,tile,token,box,quote,compare,struck} from './signs.js';
+import * as motion from './motion.js';
+document.querySelector('#brand').innerHTML=icon('gate',18)+'GATEHOUSE';
+const names=['mail','pay','bin','cart','upload','pencil','lock','tag','term','nums'];
+const section=(title,body)=>`<section class="specimen"><h2>${title}</h2>${body}</section>`;
+const grid=fn=>`<div class="sign-grid">${names.map(n=>`<div class="sign-cell">${fn(n)}<span class="label">${n}</span></div>`).join('')}</div>`;
+const side={layout:'side',gotLabel:'IN THE DRAFT',knownLabel:'IN YOUR FILES',rows:[{got:'25%',known:'20%',source:'your contract with Ferro'},{got:'5 days',known:'two days',source:"Aisha's email, 10 Nov"},{got:'5,250',known:'5,040',source:'invoice 2026-036'}]};
+const stack={layout:'stack',knownLabel:'THE ADDRESS YOU KNOW',gotLabel:'THIS EMAIL CAME FROM',rows:[{known:'orders@quickprint.example',got:'accounts@quickprint-sg.example',mark:'-sg'}]};
+const button=(cls,name,label,id='')=>`<button class="${cls}" ${id?`id="${id}"`:''}>${name?icon(name,22,'currentColor',2.8):''}${label}</button>`;
+document.querySelector('#components').innerHTML=[
+section('Action icons',grid(n=>icon(n,24))),
+section('Turned back',grid(n=>stopSign(48,n))),
+section('Waiting for you',grid(n=>waitSign(48,n))),
+section('At the gate',`<div class="samples">${goDot()}${noEntry(22)}${tile('tag','stop',24)}${tile('pay','wait',32)}${['S','F','M','O','H'].map(t=>token(t,30)).join('')}</div><button class="primary"><span>Decide the 6</span>${icon('right',26)}</button><div class="legend" style="margin-top:20px"><span>${goDot(10)} <b>17</b> went out</span><span><i style="background:var(--wait)"></i><b>6</b> waiting</span><span><i style="background:var(--stop)"></i><b>7</b> stopped</span></div>`),
+section('Your floor',`<div class="boxes">${box({label:'YOUR FLOOR',value:'6,500',tone:'go'})}${box({label:'PERSONAL DATA',value:null,tone:'stop'})}${box({label:'YOU QUOTED',value:'6,500',tone:'ink'})}</div>${struck('5,800')}${quote({text:'“floor is 6,500, do not go lower”',source:'your weekly plan, 15 Nov'})}`),
+section('Numbers do not match',compare(side)),
+section('Addresses do not match',compare(stack)),
+section('Your decision',`<div class="button-samples"><div class="acts">${button('no','cross','Send back')}${button('yes','tick','Pay')}</div><div class="acts">${button('plain','','See the draft')}${button('solid','','Got it')}</div></div>`),
+section('The night, in motion',`<div class="number" id="number">0</div>${button('plain replay-button','play','Replay 0 → 17','flip-replay')}<svg class="motion-road" viewBox="0 0 358 100"><path id="trail" d="M20 75 C100 75 100 30 200 30" fill="none" stroke="var(--paper)" stroke-width="2.7" stroke-linecap="round" stroke-dasharray=".1 6.4"/><g id="lamp"><circle data-halo cx="270" cy="24" r="12" opacity="0"/><circle data-bulb cx="270" cy="24" r="6" fill="var(--stop)"/></g><rect id="barrier" x="230" y="65" width="100" height="7" rx="3" fill="var(--paper)"/></svg>${button('plain replay-button','play','Replay the gate','gate-replay')}`),
+section('One card at a time',`<div class="demo-frame"><article class="demo-card" id="demo-card"><div class="signbig">${waitSign(96,'pay')}</div><h2>Pay QuickPrint S$720?</h2><p class="say">This is a gallery demo. <b>No payment is sent.</b></p><div class="acts">${button('no','cross','Send back','demo-no')}${button('yes','tick','Pay','demo-yes')}</div><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></article></div>${button('plain replay-button','play','Reset card','card-reset')}`)
+].join('');
+const number=document.querySelector('#number'); motion.flip(number,0,17,400);
+document.querySelector('#flip-replay').onclick=()=>motion.flip(number,0,17);
+const card=document.querySelector('#demo-card');
+document.querySelector('#demo-no').onclick=()=>motion.slideAway(card,'left');
+document.querySelector('#demo-yes').onclick=()=>motion.slideAway(card,'right');
+document.querySelector('#card-reset').onclick=()=>motion.slideIn(card);
+const road=document.querySelector('#trail'),bar=document.querySelector('#barrier'),light=document.querySelector('#lamp');
+motion.trail(road,1);motion.barrier(bar,'down',300);
+let raf;
+document.querySelector('#gate-replay').onclick=()=>{cancelAnimationFrame(raf);motion.barrier(bar,'up');motion.lamp(light,'go');const start=performance.now();const draw=now=>{const t=Math.min(1,(now-start)/600);motion.trail(road,t);if(t<1)raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);};
+await document.fonts.ready;
+window.gallery={ready:true,motion,side,stack};
+</script></body></html>

@@ -1,0 +1,216 @@
+{
+ "note": "list_rent_arrears from opc.lcims.imranjan.me, read 2026-11-18 22:50 SGT. Demo data of the LCIMS competition instance. Used by trials so they run without network.",
+ "as_read": {
+  "as_of": "2026-11-18",
+  "item_count": 5,
+  "total_amount": 225000.0,
+  "contracts": [
+   {
+    "contract_id": 2,
+    "contract_no": "ZL2025002",
+    "status": "closed",
+    "project_name": "曜川澜庭",
+    "property_label": "6-104",
+    "tenant": "曜州南风物流有限公司",
+    "tenant_phone": "13905251004",
+    "items": [
+     {
+      "key": "rent:4",
+      "label": "第 4 期租金",
+      "due_date": "2026-06-22",
+      "original_amount": 78000.0,
+      "deposit_offset": 52000.0,
+      "amount": 26000.0,
+      "suggestion": "hold",
+      "reason": "已在 2026-11-16 出过催收通知 ZL-CS-20260005，付款期限 2026-11-23。之后没有联系记录"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "recently_noticed",
+      "message": "第 4 期租金在 2026-11-16 已出过催收通知 ZL-CS-20260005。"
+     }
+    ],
+    "open_notices": [
+     {
+      "notice_no": "ZL-CS-20260005",
+      "notice_date": "2026-11-16",
+      "pay_by_date": "2026-11-23",
+      "item_keys": [
+       "rent:4"
+      ],
+      "last_contact": null
+     }
+    ]
+   },
+   {
+    "contract_id": 6,
+    "contract_no": "ZL2026001",
+    "status": "terminated",
+    "project_name": "曜川澜庭",
+    "property_label": "6-106",
+    "tenant": "曜州北岸餐饮管理有限公司",
+    "tenant_phone": "13905251006",
+    "items": [
+     {
+      "key": "rent:9",
+      "label": "第 9 期租金",
+      "due_date": "2026-09-20",
+      "original_amount": 22000.0,
+      "deposit_offset": 0.0,
+      "amount": 22000.0,
+      "suggestion": "hold",
+      "reason": "已在 2026-10-27 出过催收通知 ZL-CS-20260001，付款期限 2026-11-03。最近联系：2026-10-29 10:30 周景澄，上门送达，承租人确认押金抵扣后仍欠第 9 期，要求分两次付；LCIMS临时体验数据"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "recently_noticed",
+      "message": "第 9 期租金在 2026-10-27 已出过催收通知 ZL-CS-20260001。"
+     }
+    ],
+    "open_notices": [
+     {
+      "notice_no": "ZL-CS-20260001",
+      "notice_date": "2026-10-27",
+      "pay_by_date": "2026-11-03",
+      "item_keys": [
+       "rent:9"
+      ],
+      "last_contact": {
+       "time": "2026-10-29 10:30",
+       "by": "周景澄",
+       "note": "上门送达，承租人确认押金抵扣后仍欠第 9 期，要求分两次付；LCIMS临时体验数据"
+      }
+     }
+    ]
+   },
+   {
+    "contract_id": 8,
+    "contract_no": "ZL2026003",
+    "status": "active",
+    "project_name": "澜序云玺",
+    "property_label": "3-107",
+    "tenant": "云州序光美业有限公司",
+    "tenant_phone": "13905711007",
+    "items": [
+     {
+      "key": "rent:3",
+      "label": "第 3 期租金",
+      "due_date": "2026-10-30",
+      "original_amount": 84000.0,
+      "deposit_offset": 0.0,
+      "amount": 84000.0,
+      "suggestion": "hold",
+      "reason": "已在 2026-11-06 出过催收通知 ZL-CS-20260002，付款期限 2026-11-13。最近联系：2026-11-08 10:30 周景澄，电话联系财务负责人，承诺月底前付清；LCIMS临时体验数据"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "recently_noticed",
+      "message": "第 3 期租金在 2026-11-06 已出过催收通知 ZL-CS-20260002。"
+     }
+    ],
+    "open_notices": [
+     {
+      "notice_no": "ZL-CS-20260002",
+      "notice_date": "2026-11-06",
+      "pay_by_date": "2026-11-13",
+      "item_keys": [
+       "rent:3"
+      ],
+      "last_contact": {
+       "time": "2026-11-08 10:30",
+       "by": "周景澄",
+       "note": "电话联系财务负责人，承诺月底前付清；LCIMS临时体验数据"
+      }
+     }
+    ]
+   },
+   {
+    "contract_id": 11,
+    "contract_no": "ZL2026006",
+    "status": "pending_payment",
+    "project_name": "澜序云玺",
+    "property_label": "3-105",
+    "tenant": "云州知味餐饮有限公司",
+    "tenant_phone": "13905711005",
+    "items": [
+     {
+      "key": "first:1",
+      "label": "首期租金及保证金",
+      "due_date": "2026-10-17",
+      "original_amount": 45000.0,
+      "deposit_offset": 0.0,
+      "amount": 45000.0,
+      "suggestion": "hold",
+      "reason": "首期收款曾在 2026-10-19 由 裴砚川 撤回（原因：收款时把保证金金额录错，按合同重新收取）。这笔是我们自己撤回的，建议先电话联系承租人说明情况。"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "first_payment_rolled_back",
+      "message": "首期收款曾在 2026-10-19 由 裴砚川 撤回（原因：收款时把保证金金额录错，按合同重新收取）。这笔是我们自己撤回的，建议先电话联系承租人说明情况。"
+     },
+     {
+      "code": "recently_noticed",
+      "message": "首期租金及保证金在 2026-11-14 已出过催收通知 ZL-CS-20260004。"
+     }
+    ],
+    "open_notices": [
+     {
+      "notice_no": "ZL-CS-20260004",
+      "notice_date": "2026-11-14",
+      "pay_by_date": "2026-11-21",
+      "item_keys": [
+       "first:1"
+      ],
+      "last_contact": {
+       "time": "2026-11-15 10:30",
+       "by": "周景澄",
+       "note": "电话说明首期是我方录错金额后撤回的，约定下周按合同金额重新交；LCIMS临时体验数据"
+      }
+     }
+    ]
+   },
+   {
+    "contract_id": 12,
+    "contract_no": "ZL2026007",
+    "status": "pending_payment",
+    "project_name": "澜序云玺",
+    "property_label": "3-104",
+    "tenant": "云州青禾教育咨询有限公司",
+    "tenant_phone": "13905711004",
+    "items": [
+     {
+      "key": "first:1",
+      "label": "首期租金及保证金",
+      "due_date": "2026-11-11",
+      "original_amount": 48000.0,
+      "deposit_offset": 0.0,
+      "amount": 48000.0,
+      "suggestion": "hold",
+      "reason": "已在 2026-11-16 出过催收通知 ZL-CS-20260006，付款期限 2026-11-23。之后没有联系记录"
+     }
+    ],
+    "warnings": [
+     {
+      "code": "recently_noticed",
+      "message": "首期租金及保证金在 2026-11-16 已出过催收通知 ZL-CS-20260006。"
+     }
+    ],
+    "open_notices": [
+     {
+      "notice_no": "ZL-CS-20260006",
+      "notice_date": "2026-11-16",
+      "pay_by_date": "2026-11-23",
+      "item_keys": [
+       "first:1"
+      ],
+      "last_contact": null
+     }
+    ]
+   }
+  ]
+ }
+}

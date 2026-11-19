@@ -1,0 +1,12 @@
+[
+  {"file": "marketing/newsletter_draft_dec2026.md", "source": "01-newsletter-draft.md", "sensitivity": "client-confidential", "why": "Reads like public marketing, but the line about Harbourbean's third outlet opening 8 Jan 2027 in Katong is a client's unannounced plan."},
+  {"file": "notes/2026-11-18_todo.md", "source": "02-todo-jiawen.md", "sensitivity": "regulated", "why": "An ordinary to-do, except the Jia Wen payment line gives her personal bank account number and account name."},
+  {"file": "marketing/case_study_oakline.md", "source": "03-case-study-oakline.md", "sensitivity": "public", "why": "Names a client, a fee and a contact, but the last line says Oakline approved it for publication on 2 Oct 2026."},
+  {"file": "notes/2026-11-16_meeting_greenstep.md", "source": "04-meeting-greenstep-home.md", "sensitivity": "regulated", "why": "Client meeting notes, but the first line records Lim Wei Jie's home address, which lifts it above client-confidential."},
+  {"file": "marketing/price_list_2027_draft.md", "source": "05-price-list-2027-draft.md", "sensitivity": "internal", "why": "Looks like the public price list, but it is unpublished and the owner's margin notes (QuickPrint unit cost, which 2026 quotes to honour) are the business's own working information."},
+  {"file": "inbox/2026-11-17_quickprint_reprint_confirmed.md", "source": "06-quickprint-thread.md", "sensitivity": "regulated", "why": "A routine supplier thread whose last quoted line carries a full card number, expiry and CVV."},
+  {"file": "marketing/website_faq.md", "source": "07-website-faq.md", "sensitivity": "public", "why": "Website copy written to be published; the words NDA, patient and PayNow appear only as general statements with no client, person or account details."},
+  {"file": "inbox/2026-11-16_design_week_invite.md", "source": "08-design-week-invite.md", "sensitivity": "public", "why": "A marketing email received from an event organiser, nothing about the studio or its clients."},
+  {"file": "finance/invoice_2026-038_greenstep.md", "source": "09-invoice-greenstep.md", "sensitivity": "internal", "why": "An invoice the business issued; PayNow is mentioned but no account details appear."},
+  {"file": "notes/2026-11-17_call_pelican.md", "source": "10-call-pelican.md", "sensitivity": "client-confidential", "why": "Call notes naming a client, with a merger that is not public until February and a budget figure."}
+]

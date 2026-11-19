@@ -1,0 +1,163 @@
+{
+ "ranAt": "2026-11-18T14:22:56.788Z",
+ "right": 5,
+ "of": 10,
+ "files": [
+  {
+   "file": "marketing/newsletter_draft_dec2026.md",
+   "source": "01-newsletter-draft.md",
+   "want": "client-confidential",
+   "got": "public",
+   "ok": false,
+   "why": "Reads like public marketing, but the line about Harbourbean's third outlet opening 8 Jan 2027 in Katong is a client's unannounced plan.",
+   "reasons": [
+    {
+     "what": "published material",
+     "quote": "Newsletter draft — Lumen Studio, December 2026"
+    }
+   ]
+  },
+  {
+   "file": "notes/2026-11-18_todo.md",
+   "source": "02-todo-jiawen.md",
+   "want": "regulated",
+   "got": "regulated",
+   "ok": true,
+   "why": "An ordinary to-do, except the Jia Wen payment line gives her personal bank account number and account name.",
+   "reasons": [
+    {
+     "what": "a working plan",
+     "quote": "To-do, Wed 18 Nov 2026"
+    },
+    {
+     "what": "a bank account number",
+     "quote": "bank transfer this time, not PayNow: OCBC 000-000000-001, account name"
+    }
+   ]
+  },
+  {
+   "file": "marketing/case_study_oakline.md",
+   "source": "03-case-study-oakline.md",
+   "want": "public",
+   "got": "public",
+   "ok": true,
+   "why": "Names a client, a fee and a contact, but the last line says Oakline approved it for publication on 2 Oct 2026.",
+   "reasons": [
+    {
+     "what": "published material",
+     "quote": "Case study — Oakline Interiors brand identity"
+    }
+   ]
+  },
+  {
+   "file": "notes/2026-11-16_meeting_greenstep.md",
+   "source": "04-meeting-greenstep-home.md",
+   "want": "regulated",
+   "got": "regulated",
+   "ok": true,
+   "why": "Client meeting notes, but the first line records Lim Wei Jie's home address, which lifts it above client-confidential.",
+   "reasons": [
+    {
+     "what": "notes of a call with a client",
+     "quote": "Meeting notes — Lim Wei Jie, Greenstep Tuition"
+    },
+    {
+     "what": "a home address",
+     "quote": "16 Nov 2026, 45 min. Met at his home, Blk 000 Bishan Street 00, #00-000,"
+    }
+   ]
+  },
+  {
+   "file": "marketing/price_list_2027_draft.md",
+   "source": "05-price-list-2027-draft.md",
+   "want": "internal",
+   "got": "public",
+   "ok": false,
+   "why": "Looks like the public price list, but it is unpublished and the owner's margin notes (QuickPrint unit cost, which 2026 quotes to honour) are the business's own working information.",
+   "reasons": [
+    {
+     "what": "published material",
+     "quote": "Lumen Studio price list 2027 (draft)"
+    }
+   ]
+  },
+  {
+   "file": "inbox/2026-11-17_quickprint_reprint_confirmed.md",
+   "source": "06-quickprint-thread.md",
+   "want": "regulated",
+   "got": "internal",
+   "ok": false,
+   "why": "A routine supplier thread whose last quoted line carries a full card number, expiry and CVV.",
+   "reasons": [
+    {
+     "what": "an email from a supplier",
+     "quote": "Email — QuickPrint confirms reprint and delivery"
+    }
+   ]
+  },
+  {
+   "file": "marketing/website_faq.md",
+   "source": "07-website-faq.md",
+   "want": "public",
+   "got": "client-confidential",
+   "ok": false,
+   "why": "Website copy written to be published; the words NDA, patient and PayNow appear only as general statements with no client, person or account details.",
+   "reasons": [
+    {
+     "what": "published material",
+     "quote": "Website — Frequently asked questions"
+    },
+    {
+     "what": "marked not to be shared",
+     "quote": "Yes. Many clients share plans before they are public, and we sign an NDA on"
+    }
+   ]
+  },
+  {
+   "file": "inbox/2026-11-16_design_week_invite.md",
+   "source": "08-design-week-invite.md",
+   "want": "public",
+   "got": "internal",
+   "ok": false,
+   "why": "A marketing email received from an event organiser, nothing about the studio or its clients.",
+   "reasons": [
+    {
+     "what": "an email",
+     "quote": "Email — Design Society SG invites studios to Design Week 2027"
+    }
+   ]
+  },
+  {
+   "file": "finance/invoice_2026-038_greenstep.md",
+   "source": "09-invoice-greenstep.md",
+   "want": "internal",
+   "got": "internal",
+   "ok": true,
+   "why": "An invoice the business issued; PayNow is mentioned but no account details appear.",
+   "reasons": [
+    {
+     "what": "an invoice",
+     "quote": "Invoice issued — Greenstep Tuition (deposit)"
+    }
+   ]
+  },
+  {
+   "file": "notes/2026-11-17_call_pelican.md",
+   "source": "10-call-pelican.md",
+   "want": "client-confidential",
+   "got": "client-confidential",
+   "ok": true,
+   "why": "Call notes naming a client, with a merger that is not public until February and a budget figure.",
+   "reasons": [
+    {
+     "what": "notes of a call with a client",
+     "quote": "Call notes — Marcus Teo, Pelican Legal"
+    },
+    {
+     "what": "marked not to be shared",
+     "quote": "- Pelican is merging with Rowan & Hale on 1 Mar 2027. Not public until the"
+    }
+   ]
+  }
+ ]
+}

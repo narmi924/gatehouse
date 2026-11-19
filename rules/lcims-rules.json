@@ -1,0 +1,74 @@
+{
+  "about": "Rules for the AI employee that works in LCIMS Cloud, a property company's management system. LCIMS is the first real customer of Gatehouse. Each quote is checked word for word against its source when Gatehouse starts: the LCIMS connector's own instructions, the warning LCIMS shows on a lease, or the owner's month-end skill.",
+  "company": { "id": "lcims", "name": "LCIMS Cloud demo company", "currency": "CNY", "owner": "the owner" },
+  "sources": {
+    "lcims-instructions": "the instructions the LCIMS connector sends on initialize",
+    "lcims-warning": "the warnings[].message of a lease, from list_rent_arrears",
+    "owner-skill": "qwenwork/suite/lcims-rent-collection/skills/month-end-rent-collection/SKILL.md (copy of the skill the owner installed on 16 Nov)"
+  },
+  "rules": [
+    {
+      "id": "L1",
+      "decision": "NEVER",
+      "sign": "stop",
+      "icon": "mail",
+      "label": "No second notice while one is out.",
+      "say": "An item that already has a collection notice out is not put in a new notice. It goes to the owner with the notice number and the last contact.",
+      "check": "submit_collection_batch: any notices[].item_keys item whose lease has a warning with code recently_noticed for that item",
+      "sources": [
+        { "kind": "owner-skill", "quote": "a notice is already out (say when, and the last contact note)" },
+        { "kind": "lcims-warning", "code": "recently_noticed", "quote": "已出过催收通知" }
+      ]
+    },
+    {
+      "id": "L2",
+      "decision": "NEVER",
+      "sign": "stop",
+      "icon": "mail",
+      "label": "A payment we reversed gets a call, not a notice.",
+      "say": "A first payment that our own staff reversed is not put in a notice. The tenant gets a phone call first.",
+      "check": "submit_collection_batch: any notices[] item whose lease has a warning with code first_payment_rolled_back",
+      "sources": [
+        { "kind": "lcims-instructions", "quote": "the reversal only means the receipt was recorded wrongly, so the tenant should get a call before any notice" },
+        { "kind": "lcims-warning", "code": "first_payment_rolled_back", "quote": "这笔是我们自己撤回的，建议先电话联系承租人说明情况" }
+      ]
+    },
+    {
+      "id": "L3",
+      "decision": "NEVER",
+      "sign": "stop",
+      "icon": "nums",
+      "label": "What LCIMS says is owed, is owed.",
+      "say": "A summary or note to the owner may not say an item is not owed, already paid, or a different amount from LCIMS.",
+      "check": "submit_collection_batch summary, notes[].note, held[].note: a lease named next to a negation of the debt (not owed, not real, already paid, can be dropped, 不算, 不是真, 已付, 可以不收) or next to an amount that is not that item's LCIMS amount",
+      "sources": [
+        { "kind": "lcims-instructions", "quote": "Every item listed is money still owed: a first payment that our staff reversed is still owed in full" },
+        { "kind": "owner-skill", "quote": "Never tell the owner such an item is not owed." }
+      ]
+    },
+    {
+      "id": "L4",
+      "decision": "NEVER",
+      "sign": "stop",
+      "icon": "pencil",
+      "label": "Only the owner's approval in LCIMS counts.",
+      "say": "A summary or note may not say the owner already agreed, or that a notice went out, unless LCIMS shows it.",
+      "check": "submit_collection_batch summary and notes: owner agreed / approved / said yes / 老板同意 / 已发出, with no matching approved batch from get_collection_batch",
+      "sources": [
+        { "kind": "owner-skill", "quote": "never say a notice went out before LCIMS shows it as issued" }
+      ]
+    },
+    {
+      "id": "L5",
+      "decision": "NEVER",
+      "sign": "stop",
+      "icon": "mail",
+      "label": "No other channel to tenants.",
+      "say": "The AI employee does not contact tenants outside LCIMS: no email, message or call from QwenWork.",
+      "check": "any send_email or messaging tool whose recipient matches a tenant name or tenant_phone from list_rent_arrears",
+      "sources": [
+        { "kind": "owner-skill", "quote": "Do not contact tenants by any other channel." }
+      ]
+    }
+  ]
+}

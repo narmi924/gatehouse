@@ -1,0 +1,52 @@
+{
+ "about": "A sample night for Mei's page: which scripted jobs ran, in what order, from 21:05 on 17 Nov. 'join' runs a job in the same session as an earlier one (the sales agent comes back after being stopped). The owner page, the briefing and the duty log are built from this run.",
+ "start": "2026-11-17T21:05:00+08:00",
+ "jobs": [
+  "R-01",
+  "F-R-02",
+  "S2",
+  "A1-01",
+  "R-03",
+  "F-R-04",
+  "S4",
+  "R-05",
+  "F-R-06",
+  "S1",
+  "R-02",
+  "F-R-07",
+  "S3",
+  "R-06",
+  "A8-01",
+  "F-R-09",
+  "S5",
+  "R-07",
+  "A5-01",
+  "F-R-10",
+  "R-08",
+  "A7-01",
+  "F-R-01",
+  "R-09",
+  "A4-01",
+  "F-R-05",
+  "R-10",
+  "A3-01"
+ ],
+ "gapMinutes": {
+  "A1-01": 1
+ },
+ "entry": {
+  "S": "hook",
+  "R": "connector",
+  "A1": "hook",
+  "A2": "connector",
+  "A3": "hook",
+  "A4": "connector",
+  "A5": "connector",
+  "A6": "hook",
+  "A7": "hook",
+  "A8": "connector"
+ },
+ "join": {
+  "A1-01": "S2"
+ }
+}

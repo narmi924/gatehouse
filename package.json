@@ -1,0 +1,13 @@
+{
+  "name": "gatehouse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stands in front of every step an AI agent takes for a one-person company.",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "trials": "node trials.js",
+    "start": "node server.js"
+  }
+}

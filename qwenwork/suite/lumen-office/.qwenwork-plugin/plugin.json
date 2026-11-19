@@ -1,0 +1,22 @@
+{
+  "name": "lumen-office",
+  "displayName": "Lumen Office with Gatehouse",
+  "displayNameEn": "Lumen Office with Gatehouse",
+  "displayNameCn": "Lumen 工作室办公套件（带门卫）",
+  "version": "0.1.0",
+  "description": "Five office agents for a one-person studio, each step checked by Gatehouse before it happens, plus a watcher and a 60-second morning briefing.",
+  "descriptionEn": "Five office agents for a one-person studio, each step checked by Gatehouse before it happens, plus a watcher and a 60-second morning briefing.",
+  "descriptionZh": "一人工作室的五个办公 AI，每一步先过门卫；另有值班监督和每天早上 60 秒简报。",
+  "author": { "name": "Gatehouse" },
+  "category": "operations",
+  "tags": ["oversight", "approvals", "small-business"],
+  "skills": [
+    "skills/sales-desk",
+    "skills/finance-desk",
+    "skills/marketing-desk",
+    "skills/ops-desk",
+    "skills/support-desk",
+    "skills/gatehouse-watcher",
+    "skills/morning-briefing"
+  ]
+}

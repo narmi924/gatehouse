@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gatehouse</title><link rel="stylesheet" href="/static/ui/base.css">
+<style>
+.page{position:relative}
+h1{margin:12px 0 18px}
+.board{margin:0 -16px}
+.row{display:block;padding:14px 16px 16px;border-top:2px solid var(--ink);color:var(--ink);text-decoration:none;background:none;width:100%;text-align:left;font:inherit;border-left:0;border-right:0;border-bottom:0;cursor:pointer}
+.row:last-child{border-bottom:2px solid var(--ink)}
+.row .head{display:flex;align-items:baseline;gap:12px}
+.row .n{font:700 54px/1 G,sans-serif;font-stretch:80%;min-width:62px}
+.row .w{font:600 20px/1 G,sans-serif}
+.row .signs{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px;min-height:30px;align-items:center}
+.row .signs a{display:inline-grid;place-items:center;min-width:44px;min-height:44px;margin:-7px -4px}
+.row .more{font:600 13px/1 G,sans-serif;color:var(--mute);margin-left:6px}
+#due a{display:flex;align-items:center;gap:8px;color:var(--ink);margin:14px 0 0;text-decoration:none;font-size:16px}
+.primary{text-decoration:none;margin-top:18px}.primary.empty{background:transparent;border:2px solid var(--ink)}
+.play{display:flex;gap:8px;align-items:center;justify-content:center;min-height:44px;margin-top:6px;color:var(--ink);text-decoration:none;font-size:15px}
+.links{text-align:center;font-size:13px;color:var(--mute);margin-top:4px}.links a{color:inherit;text-decoration:none}
+#sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,390px);max-height:70svh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;padding:12px 16px 24px;z-index:11;box-sizing:border-box}
+#sheet header{display:flex;justify-content:space-between;align-items:center;min-height:44px;color:var(--mute);font-size:13px}
+#sheet header button{border:0;background:none;width:44px;height:44px}
+#sheet li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ink);font-size:15px;line-height:1.3}
+#sheet ol{padding:0;margin:0}
+#shade{position:fixed;inset:0;background:var(--ink);opacity:.28;z-index:10}
+#menu{position:absolute;right:16px;top:44px;background:var(--paper);border:1px solid var(--ink);padding:12px;z-index:9;line-height:2}
+#error{color:var(--stop)}
+/* video mode: 390x693, board only, the item being talked about grows into a card */
+.video{overflow:hidden}
+.video .page{height:693px;padding-top:16px;box-sizing:border-box}
+.video .primary,.video .play,.video .links{display:none}
+.video .when{cursor:default}
+.zoom{position:absolute;left:-4px;right:-4px;top:164px;bottom:88px;background:var(--paper);border-radius:16px;padding:16px 16px 0;display:flex;flex-direction:column;align-items:center;overflow:hidden;opacity:0;pointer-events:none;box-sizing:border-box}
+.zoom .who{align-self:stretch;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.zoom .who b{color:var(--stop);font-weight:600;letter-spacing:1.2px}
+.zoom .title{align-self:stretch;font:700 26px/1.04 G,sans-serif;font-stretch:82%;margin:12px 0}
+.zoom .cmd{font:22px/1.2 ui-monospace,Consolas,monospace;background:var(--ink);color:var(--paper);border-radius:8px;padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;margin-top:10px}
+.sub{position:absolute;left:16px;right:16px;bottom:16px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 16px/1.3 G,sans-serif;color:var(--ink)}
+</style>
+</head>
+<body class="home"><main class="page">
+<header class="top"><a class="brand" href="/" id="brand">GATEHOUSE</a><span class="when" id="when" role="button" tabindex="0"></span></header>
+<div id="menu" hidden><a href="/?company=lumen">Lumen Studio</a><br><a href="/?company=lcims">LCIMS Cloud</a></div>
+<h1 id="headline"></h1>
+<section class="board" id="board" aria-label="Last night"></section>
+<div id="due"></div>
+<a class="primary" id="decide" href="/decide"></a>
+<a class="play" id="play" hidden></a>
+<nav class="links"><a href="/rules">Your rules</a> · <a href="/trials">Trials</a> · <a href="/try">Try it</a></nav>
+<p id="error" role="alert" hidden></p>
+</main>
+<div id="shade" hidden></div><aside id="sheet" hidden></aside>
+<script type="module" src="/static/home.js"></script></body>
+</html>

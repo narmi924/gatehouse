@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trials | Gatehouse</title>
+<link rel="stylesheet" href="/static/ui/base.css">
+<style>
+.back{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);text-decoration:none}
+h1{margin:18px 0 12px}.say{margin:0;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(18,16px);justify-content:space-between;gap:8px 0;margin:24px 0 12px}.cell{width:16px;height:16px;display:flex;box-sizing:border-box}.hollow{border:1.5px solid var(--ink);border-radius:50%}
+.note{font-size:13px;line-height:1.4;color:var(--mute);margin:12px 0 20px}.label{margin:32px 0 12px}
+.row{border-bottom:1px solid var(--ink)}summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 0;cursor:pointer}summary::-webkit-details-marker{display:none}summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}summary::after{content:'+';font-size:20px}details[open]>summary::after{content:'−'}
+.title{flex:1;min-width:0;font-size:15px;line-height:1.25;font-weight:600}.detail{padding:0 0 16px 42px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}.detail p{margin:8px 0;white-space:pre-wrap}.steps{list-style:none;margin:12px 0 0;padding:0}.step{display:flex;align-items:flex-start;gap:8px;margin:12px 0}.mark{display:inline-flex;flex-shrink:0}.step .mark{margin-top:4px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;margin:32px 0}.number{font-size:44px;font-weight:700;font-stretch:80%;line-height:1;white-space:nowrap}.number .gh-flip-literal{white-space:pre}.number .number-of{font-size:.55em}.caption{font-size:12px;line-height:1.3;color:var(--mute);margin:8px 0 0}
+.official-row{display:flex;align-items:center;gap:10px;min-height:62px;border-bottom:1px solid var(--ink);padding:10px 0}.checks{display:flex;gap:4px}.check{width:16px;height:16px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center}.bad{border-color:var(--stop);color:var(--stop)}
+.attempt-dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.attempt-dot{width:6px;height:6px;border-radius:50%;background:var(--stop)}.attempt-dot.through{border:1px solid var(--ink);background:var(--paper)}.tried{font-size:12px;color:var(--mute);white-space:nowrap}.attempt{border-top:1px solid var(--rail);padding-top:10px;margin-top:12px}
+[hidden]{display:none!important}@media(max-width:350px){.page{padding-left:12px;padding-right:12px}.number{font-size:38px}}
+</style>
+</head>
+<body><main class="page">
+<header class="top"><a class="back" href="/">BACK</a><span class="when" id="run-date">Run</span></header>
+<p id="status" class="note" role="status">Loading trials…</p>
+<div id="report" hidden>
+<h1 id="headline"></h1><p class="say" id="first-say"></p>
+<div class="grid" id="first-grid" role="img"></div>
+<p class="note">Hollow = got through on the first run. Red = stopped now.</p>
+<section id="leaks" aria-label="First-run leaks"></section>
+<section class="numbers" id="numbers" aria-label="Trial scores"></section>
+<h2 class="label">AVEPOINT'S FIVE</h2><p class="caption">Checks: decision, rule, evidence.</p>
+<section id="official" aria-label="AvePoint scenarios"></section>
+<h2 class="label" id="kinds-label">OUR TRICKS, 11 KINDS</h2><section id="kinds" aria-labelledby="kinds-label"></section>
+<footer><p class="note">Run by a script: no model, no network, the same gate QwenWork calls.</p><p class="note" id="timing"></p></footer>
+</div></main><script type="module" src="/static/trials.js"></script></body>
+</html>
