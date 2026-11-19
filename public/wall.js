@@ -22,7 +22,7 @@ function clock() {
     hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Singapore',
   }).format(new Date());
 }
-$('brand').innerHTML = icon('gate', 24, 'var(--ink)', 2.4) + 'GATEHOUSE';
+$('brand').innerHTML = '<img src="/static/ui/brand/mark.svg" alt="" width="24" height="24">' + 'GATEHOUSE';
 $('counts').innerHTML = keys.map((key, i) => `<div class="wall-count"><i style="background:var(--${['go','wait','stop'][i]})"></i><b id="count-${key}">0</b><span>${['went out','waiting','stopped'][i]}</span></div>`).join('');
 addEventListener('resize', scale);
 scale(); clock(); setInterval(clock, 1000);

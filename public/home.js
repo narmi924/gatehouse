@@ -146,7 +146,7 @@ const replay = window.gatehouseReplay = {
   },
 };
 
-$('brand').innerHTML = icon('gate', 18, 'var(--ink)', 2.4) + 'GATEHOUSE';
+$('brand').innerHTML = '<img src="/static/ui/brand/mark.svg" alt="" width="18" height="18">' + 'GATEHOUSE';
 const toggle = () => { if (!video) $('menu').hidden = !$('menu').hidden; };
 $('when').addEventListener('click', toggle);
 $('when').addEventListener('keydown', e => { if (['Enter', ' '].includes(e.key)) { e.preventDefault(); toggle(); } });
