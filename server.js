@@ -190,14 +190,18 @@ async function route(req, res) {
   }
 
   if (req.method === 'POST' && p === '/api/try') {
-    const now = Date.now(), ip = req.socket.remoteAddress;
+    // Behind the Pages gateway every visitor arrives from the same socket address, so count each
+    // visitor by the forwarded address (20 a minute) and keep one ceiling for everyone together.
+    const now = Date.now();
+    const visitor = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || String(req.headers['x-real-ip'] || '') || '*';
     for (const [key, times] of tryRequests) {
       const recent = times.filter(t => now - t < 60000);
       if (recent.length) tryRequests.set(key, recent); else tryRequests.delete(key);
     }
-    const times = tryRequests.get(ip) || [];
-    if (times.length >= 20) { req.resume(); return json(res, 429, { error: 'Slow down a little.' }); }
-    tryRequests.set(ip, [...times, now]);
+    const mine = tryRequests.get(visitor) || [], all = tryRequests.get('*') || [];
+    if ((visitor !== '*' && mine.length >= 20) || all.length >= 600) { req.resume(); return json(res, 429, { error: 'Slow down a little.' }); }
+    if (visitor !== '*') tryRequests.set(visitor, [...mine, now]);
+    tryRequests.set('*', [...all, now]);
     const chunks = []; let size = 0;
     for await (const chunk of req) {
       size += chunk.length;
