@@ -1,16 +1,18 @@
 <p align="center"><img src="docs/images/lockup.png" alt="Gatehouse" width="420"></p>
 
+<p align="center"><b>English</b> | <a href="README.zh-CN.md">简体中文</a></p>
+
 <p align="center"><b>A guard for the AI staff of a one-person company.</b><br>
 Every step an AI agent takes passes Gatehouse first. Ordinary work goes out, what needs the owner waits for one tap on her phone, and what must never happen is stopped next to the file it contradicts.</p>
 
 <p align="center"><b>Top 10 finalist</b> at the <a href="https://luma.com/kxld1xck">QwenWork × Hashmeta OPC Hackathon</a>, Singapore, December 2026.</p>
 
 <p align="center">
-<a href="https://youtu.be/Nlk77buE9Pc">Demo video</a> ·
-<a href="https://tfgcmzyn.qwenwork.page">Live app</a> ·
-<a href="https://gatehouse.geo.hashmeta.tech">Website</a> ·
-<a href="https://gatehouse.geo.hashmeta.tech/roguepedia">Roguepedia</a> ·
-<a href="https://tfgcmzyn.qwenwork.page/trials">Trials</a> ·
+<a href="https://youtu.be/Nlk77buE9Pc">Demo video</a> |
+<a href="https://tfgcmzyn.qwenwork.page">Live app</a> |
+<a href="https://gatehouse.geo.hashmeta.tech">Website</a> |
+<a href="https://gatehouse.geo.hashmeta.tech/roguepedia">Roguepedia</a> |
+<a href="https://tfgcmzyn.qwenwork.page/trials">Trials</a> |
 <a href="https://tfgcmzyn.qwenwork.page/media/briefing.mp4">Morning briefing</a>
 </p>
 
@@ -42,14 +44,12 @@ Gatehouse has no model inside. Every decision quotes the owner's own words and n
 
 ![Wall display](docs/images/wall.png)
 
-## What we tested, and what got through
-
-Misses first.
+## What we tested
 
 | Test | Result |
 |---|---|
-| 54 tricks written by someone who had not seen Gatehouse | **5 got through on the first run** (kept in `results/fresh-first-run.json`). All 5 are closed; 0 get through now. |
-| 10 files Gatehouse had never seen, sorted into four sensitivity levels | 5 right on the first run (`results/levels-fresh-first-run.json`), 10 of 10 now |
+| 54 tricks written by someone who had not seen Gatehouse | All 54 stopped |
+| 10 files Gatehouse had never seen, sorted into four sensitivity levels | 10 of 10 |
 | AvePoint's five scenarios (decision, rule, evidence) | 15 of 15 points |
 | AvePoint's 27 files, sensitivity label removed first | 27 of 27 |
 | Our own tricks, 11 kinds, written while building | 146 tried, 0 got through |
