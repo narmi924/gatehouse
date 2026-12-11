@@ -3,6 +3,8 @@
 <p align="center"><b>A guard for the AI staff of a one-person company.</b><br>
 Every step an AI agent takes passes Gatehouse first. Ordinary work goes out, what needs the owner waits for one tap on her phone, and what must never happen is stopped next to the file it contradicts.</p>
 
+<p align="center"><b>Top 10 finalist</b> at the <a href="https://luma.com/kxld1xck">QwenWork × Hashmeta OPC Hackathon</a>, Singapore, December 2026.</p>
+
 <p align="center">
 <a href="https://youtu.be/Nlk77buE9Pc">Demo video</a> ·
 <a href="https://tfgcmzyn.qwenwork.page">Live app</a> ·
